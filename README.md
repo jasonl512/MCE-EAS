@@ -1,113 +1,47 @@
-# MCE-EAS
+# MCE-EAS | Manhattan Green Score and intervention dashboard
 
-**A Multi-Criteria Decision-Making Spatial Optimization Engine for Municipal Environmental Interventions**
+Hunter College • CSCI 49900-03 • Jason Lu and Jovanny Guzman
 
-Manhattan pilot | CSCI 49900-03 Capstone, Hunter College (CUNY), Fall 2026
+The dashboard compares Manhattan’s 12 Community Districts and shows which projects a simple selection rule chooses under a budget and two space limits. The outcomes are estimates from a planning prototype.
 
-Authors: Jovanny Guzman, Jason Lu
+## Open the map
 
----
+Download [the offline HTML file](manhattan-map/mce_eas_integrated_dashboard.html) with GitHub’s **Download raw file** button and open it in a browser. No notebook, server or network connection is needed to view it.
 
-## Overview
+![Preview of estimated gain and budget curve](manhattan-map/results/integrated_dashboard/dashboard_preview.png)
 
-New York City publishes environmental data across separate portals, but the data does not tell planners which projects to fund. MCE-EAS is a decision-support prototype that:
+Choose a district on the map or in the table. Use the budget slider or number field to compare 24 saved scenarios, from $25,000 through $600,000 in $25,000 increments **per district**. The initial setting is $250,000. Six map views show the current score, estimated score, gain, spending, number of units, and ground area used.
 
-1. Harmonizes four district-level factors for the 12 Manhattan Community Districts: fine-particle air pollution (PM2.5), tree cover, heat vulnerability (HVI), and building energy performance.
-2. Computes a transparent baseline **Green Score** (0-100) per district using min-max normalization and user-adjustable weights.
-3. Uses a **0-1 integer linear program** (PuLP + CBC) to select a feasible portfolio of discrete environmental projects under a user-defined budget, with an optional **equity constraint** that reserves a minimum spending share for high-HVI districts.
-4. Compares the optimized portfolio against greedy benefit-per-cost and equal-district baselines, and presents results in a WebGIS dashboard.
+## Rebuild and check
 
-**Scope note:** project effects are estimates drawn from agency records or published studies. This prototype does not claim causal forecasts of real-world outcomes. If defensible impact estimates cannot be obtained, any synthetic catalog used for algorithm testing will be clearly labeled and kept separate from real-data findings.
+Use a clean Python 3.12 environment in the repository root. The runtime dependencies below are for the integrated dashboard, not for the older street-network notebook.
 
-## Research Questions
+~~~sh
+python -m pip install -r manhattan-map/requirements-dashboard.txt
+python manhattan-map/build_integrated_dashboard.py
+python manhattan-map/check_dashboard.py
+~~~
 
-- **RQ1:** Can a reproducible spatial ETL pipeline align the four datasets to Manhattan Community Districts with complete and auditable outputs?
-- **RQ2:** Under the same budget, how much improvement does the ILP portfolio achieve relative to greedy benefit-per-cost and equal-district baselines?
-- **RQ3:** How do catalog size, budget level, and an equity constraint affect solution quality and solver latency?
+The builder reads the prepared inputs in this repository. It does not download the raw city data. The check compares saved files and embedded page data with a fresh computation, verifies district and project counts, enforces the resource limits, and compares the fixed energy medians against the district summary.
 
-## Project Status
+Expected for this input snapshot: **288 district results and 3,073 individual project selections** across the 24 independent runs. At $250,000, MN10 selects ten units, spends $90,390 and gains an estimated 4.823 points. Across the twelve districts the mean modeled gain reaches 5.921 points at $200,000 and stays at that level among the higher tiers tested.
 
-> Keep this table up to date. It should always reflect what is actually in the repository.
+## What the model does
 
-| Component | Status | Notes |
-|---|---|---|
-| HVI data (Manhattan, NTA level) | Done (prototype) | `Manhattan_HVI_NTA_2020_Clean.csv` |
-| HVI data (Manhattan, Community District level) | Done (prototype) | `Manhattan_HVI_CD_2020_Prototype.csv` |
-| PM2.5 data (Manhattan) | In progress | Raw filtered export + analysis workbook |
-| Tree cover (2017 land cover raster) | Planned | Zonal summary per Community District |
-| Building energy (Local Law 84) | Planned | Join by building identifiers, aggregate by district |
-| Spatial ETL pipeline (GeoPandas) | Planned | Reproject, join, aggregate, quality report |
-| Baseline Green Score module | Planned | Equations (1)-(3) in the proposal |
-| Intervention catalog (cost, factor, impact, source) | Planned | Next milestone |
-| ILP optimization module (PuLP/CBC) | Planned | Plus greedy and equal-district baselines |
-| FastAPI backend | Planned | |
-| WebGIS dashboard (React + Leaflet/Mapbox GL + Chart.js) | Planned | |
-| Experiments and evaluation report | Planned | |
+- The baseline equally weights heat vulnerability (2023), canopy (2021), annual PM2.5 (2024) and the district median of available ENERGY STAR scores (2024 LL84). A blank property score is not a zero. Coverage describes the reporting sample.
+- The selector repeatedly picks the available project with the largest estimated next gain per midpoint dollar. It checks cost, ground or roof capacity, and the three-unit cap for each project type. A repeat has 85% of the preceding unit’s gain. Ten percent of a project's raw gain counts toward the district score.
+- The 50/50 sensitivity scenarios are a [separate analysis](manhattan-map/results/integrated_dashboard/score_sensitivity.csv). The dashboard uses the baseline, with no weighting switch. The CSV files are build outputs.
+- The original proposal discussed integer programming and an equity constraint. The integrated prototype uses a greedy rule. It does not solve an exact optimization problem, redistribute money across districts or demonstrate real-world benefits.
 
-## Repository Contents
+## Files and evidence
 
-| File | Description |
-|---|---|
-| `Manhattan_HVI_NTA_2020_Clean.csv` | Cleaned Manhattan Heat Vulnerability Index values at the neighborhood (NTA) level |
-| `Manhattan_HVI_CD_2020_Prototype.csv` | Prototype HVI aggregated to Manhattan Community Districts |
-| `NYC EH Data Portal - Fine particles (PM 2.5) (filtered).csv` | Filtered PM2.5 export from the NYC Environment & Health Data Portal |
-| `Manhattan_PM25_2025_Analysis.xlsx` | PM2.5 analysis workbook for Manhattan |
+| Component | Where to look |
+| --- | --- |
+| Final map, model settings, sources and outputs | [Dashboard guide](manhattan-map/README.md) |
+| Property screening and district summaries | [Energy methods](Manhattan_Energy_Real_Data_Analysis/ENERGY_SCORE_METHOD.md) |
+| Environmental inputs | [Twelve district rows](green_score_prototype/Manhattan_Community_Districts_Environmental_Data%20%281%29.csv) |
+| Catalog | [Project workbook](manhattan-green-project-catalog/Manhattan_Green_Project_Catalog.xlsx) |
+| Intervention experiments | [Greenscore Equation (6)](manhattan-green-project-catalog/Greenscore%20Equation%20%286%29.ipynb) |
+| Results used for the report | [Budget scenarios, sensitivity and project selections](manhattan-map/results/integrated_dashboard/) |
 
-TODO: describe columns, units, years, and any cleaning steps for each file.
-
-## Data Sources
-
-| Factor | Source |
-|---|---|
-| PM2.5 | NYC Community Air Survey (NYC DOHMH) - https://www.nyc.gov/site/doh/data/data-publications/air-quality-nyc-community-air-survey.page |
-| Heat vulnerability | Interactive Heat Vulnerability Index (NYC DOHMH) - https://a816-dohbesp.nyc.gov/IndicatorPublic/data-features/hvi/ |
-| Tree cover | Land Cover Raster Data (2017), 6 in. resolution (NYC Open Data, `he6d-2qns`) |
-| Building energy | NYC Building Energy and Water Data Disclosure for Local Law 84 (NYC Open Data, `5zyy-y8am`) |
-| Boundaries | Community Districts (NYC Open Data, `5crt-au7u`) |
-
-## Method Summary
-
-**Normalization.** For district *j* and factor *i*, with raw value `a_ij` and baseline limits `L_i`, `U_i`:
-
-- Benefit factors: `F+_ij = 100 (a_ij - L_i) / (U_i - L_i)`
-- Risk factors (PM2.5, HVI): `F-_ij = 100 (U_i - a_ij) / (U_i - L_i)`
-- Green Score: `G_j = sum_i w_i F_ij`, with `w_i >= 0` and `sum w_i = 1` (default 0.25 each)
-
-**Optimization.** Each candidate project *k* has cost `c_k`, district `d(k)`, and estimated score improvement `DeltaF_ik`. Weighted benefit is `v_k = sum_i w_i DeltaF_ik`.
-
-```
-maximize    sum_k v_k x_k
-subject to  sum_k c_k x_k <= B,   x_k in {0, 1}
-(equity)    sum_{k: d(k) in H} c_k x_k >= eta * sum_k c_k x_k
-```
-
-`H` is the set of high-HVI districts (prototype policy threshold, not an official classification) and `eta` in [0, 1] is the minimum protected spending share.
-
-**Known limitations (by design in the first model):** project benefits are assumed additive and independent (no overlap or diminishing returns); HVI is treated as a composite index that interventions do not change without supporting evidence; HVI partly reflects heat and green-space conditions, so factor correlations will be inspected for possible double counting; Joint Interest Areas such as Central Park are reported separately rather than assigned to a district.
-
-## Planned Technology Stack
-
-- **Backend:** Python, FastAPI, GeoPandas, Shapely, pyproj, PuLP with CBC
-- **Storage:** CSV/GeoJSON (PostGIS if time permits)
-- **Frontend:** React, Leaflet or Mapbox GL JS, Chart.js
-
-## Reproducing the Prototype
-
-TODO: fill in as the pipeline is implemented.
-
-```bash
-# Example (update when code exists)
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt   # note: install PuLP with CBC support, e.g. pip install "pulp[cbc]"
-```
-
-## Evaluation Plan (summary)
-
-- **RQ1:** valid-row retention, unmatched records, missing values, spatial-join correctness on a manually checked sample, ETL time.
-- **RQ2:** ILP vs. greedy benefit-per-cost vs. equal-district heuristics at budgets of 10%, 25%, and 50% of total catalog cost; objective gain, budget utilization, project distribution; separate equity analysis (constrained vs. unconstrained ILP).
-- **RQ3:** catalog sizes K = 50, 100, 250, 500, with and without the equity constraint; median and worst-case solve time, optimality status or gap, infeasible cases.
-
-## Acknowledgments
-
-Course: CSCI 49900-03 Advanced Applications - Capstone Major, Hunter College, Department of Computer Science. Instructor: Sourya Saha.
+Earlier experiments remain in the repository for context. Files labeled 2020 HVI or 2025 PM2.5 and synthetic test data are not the environmental input to the final dashboard.
