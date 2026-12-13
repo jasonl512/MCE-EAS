@@ -1,0 +1,13 @@
+Budget,District_ID,District_Name,District_Type,HVI,Canopy_Pct,PM25,Energy_Score,Baseline_Green_Score,Estimated_Gain,Estimated_Resulting_Score,Money_Spent,Budget_Remaining,Selected_Units,Ground_Cap_SqFt,Ground_SqFt_Used,Roof_Cap_SqFt,Roof_SqFt_Used
+250000,MN01,Financial District–Tribeca,Lower Heat Vulnerability,1,14.86,8.1,65.0,64.06,4.823,68.89,90390.0,159610.0,10,5645.4,5600.0,3679.9,3000.0
+250000,MN02,Greenwich Village–SoHo,Lower Heat Vulnerability,1,14.36,9.4,66.0,55.73,5.123,60.85,103690.0,146310.0,10,5580.1,5500.0,3642.6,3000.0
+250000,MN03,Lower East Side–Chinatown,Lower Heat Vulnerability,2,22.15,8.1,59.0,59.96,5.483,65.44,105890.0,144110.0,11,7105.6,7100.0,3947.6,3000.0
+250000,MN04,Chelsea–Hell's Kitchen,Lower Heat Vulnerability,2,11.65,8.8,71.0,53.22,7.633,60.86,194690.0,55310.0,14,8029.0,8000.0,4496.2,4000.0
+250000,MN05,Midtown–Flatiron–Union Square,Lower Heat Vulnerability,1,4.22,10.5,72.0,45.11,5.923,51.03,132390.0,117610.0,11,6145.5,6100.0,4935.0,4000.0
+250000,MN06,East Midtown–Murray Hill,Lower Heat Vulnerability,1,18.31,8.4,70.0,65.12,4.773,69.89,94140.0,155860.0,10,5499.9,5400.0,3513.8,3000.0
+250000,MN07,Upper West Side,Lower Heat Vulnerability,1,26.13,6.8,78.0,81.28,6.833,88.12,168640.0,81360.0,13,7411.8,7400.0,4235.3,4000.0
+250000,MN08,Upper East Side–Roosevelt Island,Lower Heat Vulnerability,1,19.12,7.1,70.0,73.85,6.433,80.29,148390.0,101610.0,12,7286.3,7100.0,4857.5,4000.0
+250000,MN09,Morningside Heights–Hamilton Heights,Moderate Heat Vulnerability,3,28.58,6.8,72.0,68.51,4.209,72.72,70390.0,179610.0,9,5758.3,5600.0,2985.8,2000.0
+250000,MN10,Harlem,High Heat Vulnerability,5,23.93,6.8,69.0,52.93,4.823,57.76,90390.0,159610.0,10,5660.4,5600.0,3301.9,3000.0
+250000,MN11,East Harlem,High Heat Vulnerability,4,20.62,6.7,66.0,57.42,7.873,65.29,194690.0,55310.0,13,9079.4,9000.0,4342.3,4000.0
+250000,MN12,Washington Heights–Inwood,Lower Heat Vulnerability,2,34.7,6.6,65.0,77.35,7.123,84.47,164890.0,85110.0,12,8664.6,8600.0,4371.3,4000.0

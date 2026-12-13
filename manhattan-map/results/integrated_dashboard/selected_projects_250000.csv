@@ -1,0 +1,136 @@
+Budget,District_ID,Project_ID,Project,Surface,Unit_Number,Cost_Mid,SqFt_Used,Estimated_Score_Gain
+250000,MN01,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN01,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN01,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN01,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN01,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN01,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN01,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN01,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN01,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN01,PROJ-001,Street tree planting (10 trees),Ground,1,16500.0,500.0,0.45
+250000,MN02,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN02,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN02,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN02,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN02,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN02,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN02,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN02,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN02,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN02,PROJ-003,Rain garden or bioswale,Ground,1,29800.0,400.0,0.75
+250000,MN03,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN03,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN03,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN03,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN03,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN03,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN03,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN03,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,1,16000.0,1000.0,0.6
+250000,MN03,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN03,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,2,16000.0,1000.0,0.51
+250000,MN03,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN04,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN04,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN04,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN04,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN04,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN04,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN04,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN04,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,1,16000.0,1000.0,0.6
+250000,MN04,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN04,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,2,16000.0,1000.0,0.51
+250000,MN04,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN04,PROJ-001,Street tree planting (10 trees),Ground,1,16500.0,500.0,0.45
+250000,MN04,PROJ-003,Rain garden or bioswale,Ground,1,29800.0,400.0,0.75
+250000,MN04,PROJ-006,"Intensive rooftop garden (1,000 sq ft)",Roof,1,42500.0,1000.0,0.95
+250000,MN05,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN05,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN05,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN05,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN05,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN05,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN05,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN05,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,1,16000.0,1000.0,0.6
+250000,MN05,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN05,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN05,PROJ-006,"Intensive rooftop garden (1,000 sq ft)",Roof,1,42500.0,1000.0,0.95
+250000,MN06,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN06,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN06,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN06,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN06,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN06,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN06,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN06,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN06,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN06,PROJ-007,Vegetated façade or living wall (300 sq ft),Ground,1,20250.0,300.0,0.4
+250000,MN07,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN07,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN07,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN07,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN07,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN07,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN07,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN07,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,1,16000.0,1000.0,0.6
+250000,MN07,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN07,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,2,16000.0,1000.0,0.51
+250000,MN07,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN07,PROJ-006,"Intensive rooftop garden (1,000 sq ft)",Roof,1,42500.0,1000.0,0.95
+250000,MN07,PROJ-007,Vegetated façade or living wall (300 sq ft),Ground,1,20250.0,300.0,0.4
+250000,MN08,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN08,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN08,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN08,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN08,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN08,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN08,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN08,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,1,16000.0,1000.0,0.6
+250000,MN08,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN08,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,2,16000.0,1000.0,0.51
+250000,MN08,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN08,PROJ-006,"Intensive rooftop garden (1,000 sq ft)",Roof,1,42500.0,1000.0,0.95
+250000,MN09,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN09,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN09,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN09,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN09,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN09,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN09,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN09,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN09,PROJ-001,Street tree planting (10 trees),Ground,1,16500.0,500.0,0.45
+250000,MN10,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN10,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN10,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN10,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN10,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN10,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN10,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN10,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN10,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN10,PROJ-001,Street tree planting (10 trees),Ground,1,16500.0,500.0,0.45
+250000,MN11,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN11,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN11,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN11,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN11,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN11,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN11,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN11,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,1,16000.0,1000.0,0.6
+250000,MN11,PROJ-010,"Layered courtyard landscape (1,000 sq ft bed + 10 trees)",Ground,1,32500.0,2500.0,1.2
+250000,MN11,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN11,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN11,PROJ-003,Rain garden or bioswale,Ground,1,29800.0,400.0,0.75
+250000,MN11,PROJ-006,"Intensive rooftop garden (1,000 sq ft)",Roof,1,42500.0,1000.0,0.95
+250000,MN12,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,1,1250.0,200.0,0.3
+250000,MN12,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,2,1250.0,200.0,0.255
+250000,MN12,PROJ-008,"Cistern for landscape irrigation (1,000 gal)",Ground,3,1250.0,200.0,0.2167
+250000,MN12,PROJ-009,Community food garden (10 raised beds),Ground,1,3380.0,1500.0,0.55
+250000,MN12,PROJ-009,Community food garden (10 raised beds),Ground,2,3380.0,1500.0,0.4675
+250000,MN12,PROJ-009,Community food garden (10 raised beds),Ground,3,3380.0,1500.0,0.3974
+250000,MN12,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,1,20000.0,1000.0,0.85
+250000,MN12,PROJ-002,"Native pollinator planting bed (1,000 sq ft)",Ground,1,16000.0,1000.0,0.6
+250000,MN12,PROJ-010,"Layered courtyard landscape (1,000 sq ft bed + 10 trees)",Ground,1,32500.0,2500.0,1.2
+250000,MN12,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,2,20000.0,1000.0,0.7225
+250000,MN12,PROJ-005,"Extensive green roof (1,000 sq ft)",Roof,3,20000.0,1000.0,0.6141
+250000,MN12,PROJ-006,"Intensive rooftop garden (1,000 sq ft)",Roof,1,42500.0,1000.0,0.95
