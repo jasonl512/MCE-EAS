@@ -1,79 +1,49 @@
-# Manhattan Street Network Flow Map Prototype
+# Manhattan dashboard
 
-A Jupyter Notebook prototype that models a maximum-flow problem on a Manhattan street network and displays the street segments on an interactive map. The notebook is an early network-analysis prototype; it does not calculate a NYC GreenScore or Seattle Green Factor score.
+Open [mce_eas_integrated_dashboard.html](mce_eas_integrated_dashboard.html) locally in a browser. The map and scenario results are embedded in this one file. Select a district, then compare budgets with the slider or number field. Each budget applies independently to each district. The controls switch between saved runs; they do not run Python in the browser.
 
-## Folder contents
+## Reproduce the dashboard
 
-```text
-manhattan-map-prototype/
-├── README.md
-├── requirements.txt
-└── manhattan_street_network_prototype.ipynb
-```
+Keep the repository folders together. From the repository root in a Python 3.12 environment:
 
-- `manhattan_street_network_prototype.ipynb` — imports the street-network CSV, builds and solves the flow optimization model, calculates a relative flow measure for the segments, and draws the network map.
-- `requirements.txt` — lists the third-party Python libraries imported by the notebook.
-- `README.md` — project overview, data requirements, setup, run instructions, and prototype limitations.
+~~~sh
+python -m pip install -r manhattan-map/requirements-dashboard.txt
+python manhattan-map/build_integrated_dashboard.py
+python manhattan-map/check_dashboard.py
+~~~
 
-## What the notebook does
+The builder replaces the HTML and six CSVs. The preview image is a static screenshot, not a build output. The check reads the district energy summary, verifies the saved data against a new run, and checks budget, space and repeat limits. It checks software consistency, not environmental validity.
 
-1. Reads a CSV street graph into a pandas DataFrame.
-2. Treats each street segment as a directed edge with a capacity.
-3. Uses OR-Tools' GLOP linear solver to maximize flow from the selected source node to the selected sink node, subject to edge capacities and flow conservation at intermediate nodes.
-4. Merges the solved edge flows with the street data and calculates `utilization` as each edge's solved flow divided by the largest solved edge flow.
-5. Displays Manhattan street segments using Plotly's map visualization.
+## Inputs and assumptions
 
-The notebook comments identify the intended source as the World Trade Center (`42453395`) and the sink as Hunter College (`42431678`). Confirm that these node IDs are present and correspond to the intended places in your dataset before interpreting results.
+- [District data](../green_score_prototype/Manhattan_Community_Districts_Environmental_Data%20%281%29.csv): 2023 HVI, 2021 canopy, 2024 annual PM2.5. These observations do not represent one common year.
+- [Energy summary](../Manhattan_Energy_Real_Data_Analysis/results/district_official_energy_score_for_map.csv): the checker compares the fixed medians in [the shared module](build_green_score_catalog_map.py) to this prepared 2024 LL84 file. The builder does not recompute the medians from individual properties. Update both when changing the sample.
+- [Project workbook](../manhattan-green-project-catalog/Manhattan_Green_Project_Catalog.xlsx): Projects Catalog sheet, columns B–I, headers in row 7. Cost is the midpoint of each range. The shared module assigns surface, footprint and illustrative gain by project ID.
+- [Boundary data](data/manhattan_community_districts.geojson): local geometry for Manhattan Community Districts 101–112. Source: [NYC Department of City Planning, Community Districts](https://data.cityofnewyork.us/d/5crt-au7u). The district area and land shares used for capacity are separate model inputs, not parcel measurements from the map.
 
-## Required input data
+## Scoring and project selection
 
-The notebook expects a street-capacity CSV. The original notebook reads this local file:
+The interactive map uses the equal-weight baseline. Heat decreases from 100 to 0 across HVI categories 1 through 5. Canopy reaches 100 at 50% cover. Air decreases from 100 to 0 as PM2.5 increases from the sample minimum to maximum (6.6 to 10.5 µg/m³ here). Energy uses the median available ENERGY STAR score directly.
 
-```text
-C:\Users\DELL\Downloads\manhattan_street_capacities (1).csv
-```
+The [sensitivity table](results/integrated_dashboard/score_sensitivity.csv) is a separate comparison. The model ranks districts before rounding the scores. These ranges are test settings, not regulatory thresholds.
 
-That data file is not included in this folder. Add the dataset you are authorized to use, then update the `file_path` value in the first notebook cell to point to its location. The CSV is expected to contain these columns:
+| Scenario | Heat | Canopy | Air | Energy | Canopy at full points | PM2.5 endpoints (µg/m³) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 25% | 25% | 25% | 25% | 50% | 6.6–10.5 |
+| Option 1 | 1/6 | 1/6 | 1/6 | 50% | 50% | 6.6–10.5 |
+| Option 2 | 10% | 20% | 20% | 50% | 50% | 6.6–10.5 |
+| Option 2R | 10% | 20% | 20% | 50% | 30% | 5.5–14 |
 
-| Column | Use in notebook |
-| --- | --- |
-| `source_osm` | Origin node ID for a directed street segment |
-| `target_osm` | Destination node ID for a directed street segment |
-| `capacity` | Capacity assigned to the segment |
-| `u_lat`, `u_lon` | Coordinates for one endpoint of the segment |
-| `v_lat`, `v_lon` | Coordinates for the other endpoint |
+The [builder](build_integrated_dashboard.py) assigns 0.0003 of the estimated non-park, non-building area to ground projects and 0.0002 of the estimated building footprint to roof projects. These two areas cannot substitute for each other. For every district and budget, the algorithm starts with fresh limits, skips projects that do not fit, and picks the largest next estimated gain per dollar. Each project type can appear at most three times. The first unit adds 0.10 times the raw gain; each repeat contributes 85% of the previous unit. Selection stops when nothing else fits. The rule does not guarantee the best possible combination. Capacity factors and point gains still require evidence before planning use.
 
-Capacity units and the method used to estimate capacity come from the input dataset; the notebook does not define or validate them. Make sure the dataset's direction conventions and capacity values are suitable for your analysis.
+## Results
 
-## Requirements
+[Output folder](results/integrated_dashboard/)
 
-- Python with Jupyter Notebook or JupyterLab
-- Python packages listed in `requirements.txt`
+- all_budget_district_results.csv — 12 districts × 24 budgets from $25,000 to $600,000, in $25,000 steps.
+- all_budget_selected_projects.csv — each unit selected, including repeats.
+- budget_mean_curve.csv — mean values across the 12 districts at each budget.
+- district_results_250000.csv and selected_projects_250000.csv — default-budget extracts.
+- score_sensitivity.csv — four scoring scenarios before interventions.
 
-Install the packages from a terminal with:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## Run the prototype
-
-1. Download or place the street-capacity CSV where you can access it.
-2. Open `manhattan_street_network_prototype.ipynb` in Jupyter.
-3. Edit `file_path` in the first cell so it points to your CSV.
-4. Run the notebook cells from top to bottom.
-5. Review the solver's objective value and printed segment results, then inspect the interactive map output.
-
-## Current map output and limitations
-
-- The current map draws all street segments as neutral gray lines over a Carto Dark Matter basemap. It does not color or size streets by flow, and it does not mark the source and sink on the map.
-- `utilization` is a relative measure normalized by the largest solved edge flow. It is not the fraction of a segment's capacity that is being used.
-- The notebook is a prototype and does not currently validate the solver status, data schema, missing values, capacity units, or whether the chosen node IDs exist in the graph.
-- Results depend on the input street graph, its edge directions, capacities, and the chosen source and sink.
-- This notebook models street-network flow. It does not evaluate green infrastructure projects, estimate project costs or construction duration, or calculate a green-factor score.
-
-## Suggested next steps
-
-- Include the permitted source dataset and document its origin, license, capacity units, and preparation method.
-- Check solver status and validate the input columns, node IDs, capacities, and coordinate values before interpreting results.
-- If desired, update the visualization to encode edge flow or capacity usage and to mark the source and sink.
+The [earlier street-network guide](legacy-street-guide.md) and requirements.txt cover a separate experiment. Neither is required for this dashboard.
